@@ -41,7 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 # local env files
+.env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.development
+.env.test
+.env.production
+# clerk configuration (can include secrets)
+/.clerk/
