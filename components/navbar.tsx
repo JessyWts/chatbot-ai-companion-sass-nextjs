@@ -1,21 +1,22 @@
 "use client";
 
 import { UserButton } from "@clerk/nextjs";
-import { Menu, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Poppins } from "next/font/google";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
+import MobileSidebar from "@/components/mobile-sidebar";
 
 const font = Poppins({ subsets: ["latin"], weight: "600" });
 
 export const Navbar = () => {
   return (
-    <div className="fixed w-full z-50 flex justify-between items-center border-b border-primary/10 bg-secondary py-2 px-4 ">
+    <div className="fixed w-full z-50 flex justify-between items-center border-b border-primary/10 bg-secondary py-2 px-4 h-16">
       <div className="flex items-center">
-        <Menu className="block md:hidden" />
+        <MobileSidebar />
         <Link href="/" className="ml-2 text-lg font-bold">
           <h1
             className={cn(

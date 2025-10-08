@@ -1,5 +1,5 @@
 const RootPage = () => {
-  return <div>Root Page (Protected)</div>;
+  return <div className="h-full p-4 space-y-2">Root</div>;
 };
 
 export default RootPage;
