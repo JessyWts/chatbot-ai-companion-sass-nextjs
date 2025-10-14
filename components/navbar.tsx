@@ -34,7 +34,7 @@ export const Navbar = () => {
           <Sparkles className="fill-white text-white h-4 w-4" />
         </Button>
         <ThemeToggle />
-        <UserButton showName />
+        <UserButton />
       </div>
     </div>
   );
