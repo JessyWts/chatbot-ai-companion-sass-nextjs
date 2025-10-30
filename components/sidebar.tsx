@@ -37,11 +37,11 @@ const Sidebar = () => {
     },
   ];
 
-  const onNavigate = (url: string, pro: boolean) => {
+  const onNavigate = (url: string, isPro: boolean) => {
     // TODO check if PRO
-    if (pro) {
-      return;
-    }
+    // if (isPro) {
+    //   return;
+    // }
     router.push(url);
   };
 
@@ -62,11 +62,6 @@ const Sidebar = () => {
                 <route.icon className="h-4 w-4" />
                 {route.label}
               </div>
-              {/* {route.pro && (
-                <span className="ml-1 text-[10px] text-white bg-accent px-1.5 py-0.5 rounded-sm">
-                  Pro
-                </span>
-              )} */}
             </div>
           ))}
         </div>
