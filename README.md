@@ -8,6 +8,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 - Prisma [docs](https://www.prisma.io/docs/getting-started)
 - Supabase [docs](https://supabase.com/)
 - Stripe account https://dashboard.stripe.com/
+- Cloudinary account https://cloudinary.com/
 
 ## Getting Started
 
@@ -32,6 +33,10 @@ DATABASE_URL="postgresql://postgres.{id_project}:{password}@{server}.pooler.supa
 
 # Direct connection to the database. Used for migrations.
 DIRECT_URL="postgresql://postgres:{password}@db.{id_project}.supabase.co:5432/postgres"
+
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=xxxxxxxxxxxx
+CLOUDINARY_API_KEY=xxxxxxxxxxxx
+CLOUDINARY_API_SECRET=xxxxxxxxxxxx
 
 ```
 
