@@ -35,6 +35,8 @@ const ImageUpload = ({ value, onChange }: ImageUploadProps) => {
               alt="Upload"
               src={value || "/placeholder.svg"}
               className="rounded-lg object-cover"
+              priority
+              sizes="160px"
             />
           </div>
         </div>

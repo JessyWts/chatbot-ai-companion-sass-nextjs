@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Wand2 } from "lucide-react";
 import axios from "axios";
+import { toast } from "sonner";
 
 import { Category, Companion } from "@/lib/generated/prisma";
 import {
@@ -29,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import ImageUpload from "@/components/image-upload";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CompanionformValidation } from "@/lib/validation";
 
 type CompanionFormProps = {
   initialData: Companion | null;
@@ -49,33 +51,12 @@ Elon: Absolutely! Sustainable energy is crucial both on Earth and for our future
 Human: It's fascinating to see your vision unfold. Any new projects or innovations you're excited about?
 Elon: Always! But right now, I'm particularly excited about Neuralink. It has the potential to revolutionize how we interface with technology and even heal neurological conditions.
 `;
-const formSchema = z.object({
-  name: z.string().min(1, {
-    message: "Name is Required.",
-  }),
-  description: z.string().min(1, {
-    message: "Description is Required.",
-  }),
-  instructions: z.string().min(200, {
-    message: "Instructions require at least 200 characters.",
-  }),
-  seed: z.string().min(200, {
-    message: "Seed requires at least 200 characters.",
-  }),
-  src: z.string().min(1, {
-    message: "Image is Required.",
-  }),
-  categoryId: z.string().min(1, {
-    message: "Category is Required.",
-  }),
-});
 
 const CompanionForm = ({ initialData, categories }: CompanionFormProps) => {
-  //   const { toast } = useToast();
   const router = useRouter();
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<z.infer<typeof CompanionformValidation>>({
+    resolver: zodResolver(CompanionformValidation),
     defaultValues: initialData || {
       name: "",
       description: "",
@@ -88,24 +69,24 @@ const CompanionForm = ({ initialData, categories }: CompanionFormProps) => {
 
   const isLoading = form.formState.isSubmitting;
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    // try {
-    //   if (initialData) {
-    //     await axios.patch(`/api/companion/${initialData.id}`, values);
-    //   } else {
-    //     await axios.post("/api/companion", values);
-    //   }
-    //   toast({
-    //     description: "Success.",
-    //   });
-    //   router.refresh();
-    //   router.push("/");
-    // } catch (error) {
-    //   toast({
-    //     variant: "destructive",
-    //     description: "Something Went Wrong!",
-    //   });
-    // }
+  const onSubmit = async (values: z.infer<typeof CompanionformValidation>) => {
+    try {
+      if (initialData) {
+        await axios.patch(`/api/companion/${initialData.id}`, values);
+      } else {
+        await axios.post("/api/companion", values);
+      }
+
+      toast.success(
+        `Companion ${initialData ? "Updated" : "Created"} Successfully!`
+      );
+
+      router.refresh();
+      router.push("/");
+    } catch (error) {
+      console.log(error);
+      toast.error("Something Went Wrong!");
+    }
   };
 
   return (
@@ -272,7 +253,7 @@ const CompanionForm = ({ initialData, categories }: CompanionFormProps) => {
             )}
           />
           <div className="w-full flex justify-center">
-            <Button size="lg" disabled={isLoading}>
+            <Button size="lg" disabled={isLoading || !form.formState.isDirty}>
               {initialData ? "Edit your companion" : "Create your companion"}
               <Wand2 className="w-4 h-4 ml-2" />
             </Button>
