@@ -8,7 +8,7 @@
     "npm": ">=10.2.4 <=11.6.2"
   },
   "scripts": {
-    "prisma": "ts-node scripts/seed.ts",
+    "seed": "ts-node scripts/seed.ts",
     "dev": "next dev",
     "build": "next build --turbopack",
     "start": "next start",
