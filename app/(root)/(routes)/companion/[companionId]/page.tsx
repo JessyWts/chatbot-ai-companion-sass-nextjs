@@ -6,9 +6,9 @@ import prismadb from "@/lib/prismadb";
 import CompanionForm from "./components/companion-form";
 
 type CompanionIdPageProps = {
-  params: {
+  params: Promise<{
     companionId: string;
-  };
+  }>;
 };
 
 const CompanionIdPage = async ({ params }: CompanionIdPageProps) => {
