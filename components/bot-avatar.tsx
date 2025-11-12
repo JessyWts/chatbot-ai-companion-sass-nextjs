@@ -1,8 +1,8 @@
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 
-interface BotAvatarProps {
+type BotAvatarProps = {
   src: string;
-}
+};
 
 export default function BotAvatar({ src }: BotAvatarProps) {
   return (

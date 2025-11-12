@@ -86,7 +86,7 @@ async function main() {
         {
           companionId: "1",
           role: "user",
-          content: "Hey  im use I want to test something",
+          content: "Hey im use I want to test something",
           userId: "user_33TfWZvJHkmNH8Yrkdx7JB9B1xR",
         },
         {

@@ -45,6 +45,7 @@ export async function PATCH(
     const companion = await prismadb.companion.update({
       where: {
         id: companionId,
+        userId: user.id,
       },
       data: {
         name,
